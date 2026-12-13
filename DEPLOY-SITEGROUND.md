@@ -132,3 +132,15 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 - Secrets are only readable by workflows; the logs show their lengths, never their values.
 - The FTP account and SSH key give write access to the site. If either leaks, delete it in Site Tools and create a new one, then update the GitHub secret.
 - Use a dedicated FTP account and key for GitHub, not your main SiteGround login.
+
+---
+
+## Editing the site
+
+Pages are generated. Edit the content in `_build/content_*.py` (shared layout in `_build/build.py`, styles in `assets/site.css`), then rebuild:
+
+```bash
+python3 _build/build.py
+```
+
+Commit the regenerated HTML with your edits. `_build/` and Markdown files are never uploaded to the server.

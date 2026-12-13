@@ -79,7 +79,7 @@ jobs:
           rsync $FLAGS \
             -e "ssh -i $HOME/.ssh/siteground -p $SSH_PORT -o BatchMode=yes" \
             --exclude='.git*' --exclude='.github/' --exclude='.DS_Store' \
-            --exclude='node_modules/' --exclude='.env' --exclude='*.md' \
+            --exclude='node_modules/' --exclude='.env' --exclude='*.md' --exclude='_build/' --exclude='__pycache__/' \
             --exclude='.revenue-based-deploy-state.json' \
             ./ "$SSH_USERNAME@$SSH_HOST:$REMOTE_DIR"
 

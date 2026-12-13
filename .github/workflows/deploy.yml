@@ -64,3 +64,5 @@ jobs:
             **/node_modules/**
             **/.env
             **/*.md
+            _build/**
+            **/__pycache__/**
