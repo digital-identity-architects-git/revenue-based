@@ -46,7 +46,7 @@ def home():
 <section class="hero" style="padding:0"><div class="wrap">
   <div>
     <span class="kicker" style="color:#ff8a99">Built for American main street</span>
-    <h1>Your bank said no.<br><em>Your revenue says yes.</em></h1>
+    <h1>Revenue-based funding for when your bank said no.<br><em>Your revenue says yes.</em></h1>
     <p class="lead">Working capital from $5,000 to $2,000,000 based on what your business actually deposits, not just your credit score or collateral. One application puts competing funders to work for you.</p>
     <div class="ctas">
       <a class="btn btn-red" href="/apply/">See what I qualify for →</a>
@@ -59,7 +59,7 @@ def home():
 
 <section><div class="wrap">
   <div class="center"><span class="kicker">Two programs, one goal</span>
-  <h2>The right funder for the size of your business</h2>
+  <h2>Revenue-based funding matched to the size of your business</h2>
   <p class="sub">Most brokers send every file to the same place. We split by monthly revenue, because a $6,000-a-month food truck and a $90,000-a-month trucking fleet shouldn't fill out the same application.</p></div>
   <div style="margin-top:34px">{paths_block()}</div>
 </div></section>
@@ -95,7 +95,7 @@ def home():
     <span class="kicker">Straight talk</span>
     <h2>What we tell you that other funding sites won't</h2>
     <p>Revenue-based funding is fast, flexible and approves businesses banks won't touch. It is also more expensive than a bank loan. Both are true, and you deserve to hear both before you sign.</p>
-    <h3>Use it when the money makes money</h3>
+    <h3>Use revenue-based funding when the money makes money</h3>
     <p>Funding a truck that hauls revenue-producing loads next week, inventory that turns in 45 days, or a cooler replacement that keeps the doors open: the return is faster than the cost. That's a good use.</p>
     <h3>Don't use it to cover a loss that isn't ending</h3>
     <p>If sales are falling and the advance just buys a few more weeks, a daily payment will make the hole deeper. Fix the margin first. Our <a href="/blog/get-business-funding-ready/">funding-readiness guide</a> shows how.</p>
@@ -114,8 +114,9 @@ def home():
   <div class="center"><span class="kicker">Questions</span><h2>Fast answers</h2></div>
   {faq_html(HOME_FAQ)}
   <p class="center"><a href="/faq/">More questions answered →</a></p>
+  <h6 class="kicker center" style="display:block;margin-top:28px">Revenue-based funding from $5,000 to $2,000,000 for U.S. small businesses</h6>
 </div></section>
-{cta_band()}
+{cta_band(p="One short revenue-based funding application. Real offers from competing funders. No cost to apply.")}
 """
     render("/", "Revenue-Based Funding for Small Business | $5K–$2M Fast",
            "Business funding based on your revenue, not just your credit. One application, competing funders, funding in 24 hours, and a $500 Meet-or-Beat guarantee.",
