@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      # Live-reload: edits to the site show up without rebuilding.
+      - ./:/usr/local/apache2/htdocs/:ro
