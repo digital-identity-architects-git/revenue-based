@@ -1,0 +1,66 @@
+name: Deploy to SiteGround (FTPS)
+
+# Uploads the repo to SiteGround over FTP with TLS ("FTP over SSL", explicit,
+# port 21) every time main is pushed. Only changed files are sent: the action
+# keeps a state file on the server to know what is already there.
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   FTP_HOST        your domain or the server hostname shown in Site Tools -> FTP Accounts
+#   FTP_USERNAME    the full FTP username, e.g. deploy@yourdomain.com
+#   FTP_PASSWORD    that account's password
+#   FTP_SERVER_DIR  folder to upload into, ending in "/": "./" if the FTP account
+#                   is rooted at public_html, otherwise e.g. /yourdomain.com/public_html/
+#
+# Full instructions: DEPLOY-SITEGROUND.md
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: siteground-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Check secrets are set (lengths only, never values)
+        env:
+          H: ${{ secrets.FTP_HOST }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          D: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          echo "FTP_HOST length:       ${#H}"
+          echo "FTP_USERNAME length:   ${#U}"
+          echo "FTP_PASSWORD length:   ${#P}"
+          echo "FTP_SERVER_DIR length: ${#D}"
+          if [ -z "$H" ] || [ -z "$U" ] || [ -z "$P" ] || [ -z "$D" ]; then
+            echo "::error::One or more FTP_* secrets is empty. See DEPLOY-SITEGROUND.md."
+            exit 1
+          fi
+          case "$D" in */) ;; *) echo "::error::FTP_SERVER_DIR must end with '/'"; exit 1;; esac
+
+      - name: Upload to SiteGround over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          port: 21
+          protocol: ftps
+          state-name: .revenue-based-deploy-state.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.DS_Store
+            **/node_modules/**
+            **/.env
+            **/*.md

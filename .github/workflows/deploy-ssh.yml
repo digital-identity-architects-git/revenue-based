@@ -1,0 +1,88 @@
+name: Deploy to SiteGround (SSH / rsync)
+
+# Alternative to deploy.yml. Manual only, so the two never run on the same
+# push. Uses SiteGround SSH (key-only, port 18765) and rsync, which compares
+# files on the server itself, so it is faster and can't drift out of sync.
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   SSH_HOST         hostname from Site Tools -> Devs -> SSH Keys Manager -> Manage -> SSH Credentials
+#   SSH_USERNAME     e.g. u1234-abcdefghijkl
+#   SSH_PORT         18765
+#   SSH_PRIVATE_KEY  full private key text, no passphrase
+#   SSH_REMOTE_DIR   e.g. www/yourdomain.com/public_html/ (relative to the SSH home, ending in "/")
+#
+# Full instructions: DEPLOY-SITEGROUND.md
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: list what would change, upload nothing"
+        type: boolean
+        default: true
+      delete_remote:
+        description: "Delete files on the server that are not in the repo (careful)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: siteground-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      REMOTE_DIR: ${{ secrets.SSH_REMOTE_DIR }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Check secrets are set (lengths only, never values)
+        env:
+          K: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          echo "SSH_HOST length:        ${#SSH_HOST}"
+          echo "SSH_USERNAME length:    ${#SSH_USERNAME}"
+          echo "SSH_PORT length:        ${#SSH_PORT}"
+          echo "SSH_REMOTE_DIR length:  ${#REMOTE_DIR}"
+          echo "SSH_PRIVATE_KEY length: ${#K}"
+          if [ -z "$SSH_HOST" ] || [ -z "$SSH_USERNAME" ] || [ -z "$SSH_PORT" ] || [ -z "$REMOTE_DIR" ] || [ -z "$K" ]; then
+            echo "::error::One or more SSH_* secrets is empty. See DEPLOY-SITEGROUND.md."
+            exit 1
+          fi
+          case "$REMOTE_DIR" in */) ;; *) echo "::error::SSH_REMOTE_DIR must end with '/'"; exit 1;; esac
+          [ "$SSH_PORT" = "18765" ] || echo "::warning::SSH_PORT is $SSH_PORT; SiteGround normally uses 18765."
+
+      - name: Install the key and trust the server
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/siteground
+          chmod 600 ~/.ssh/siteground
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          [ -s ~/.ssh/known_hosts ] || { echo "::error::Could not reach $SSH_HOST on port $SSH_PORT."; exit 1; }
+
+      - name: Test the connection and target folder
+        run: |
+          ssh -i ~/.ssh/siteground -p "$SSH_PORT" -o BatchMode=yes "$SSH_USERNAME@$SSH_HOST" \
+            "if [ -d '$REMOTE_DIR' ]; then echo 'Target folder OK'; else echo 'Target folder missing. Sites in ~/www:'; ls ~/www; exit 1; fi"
+
+      - name: Sync with rsync
+        run: |
+          FLAGS="-rlvz --checksum --itemize-changes"
+          [ "${{ inputs.dry_run }}" = "true" ] && { FLAGS="$FLAGS --dry-run"; echo "DRY RUN: nothing will be uploaded."; }
+          [ "${{ inputs.delete_remote }}" = "true" ] && FLAGS="$FLAGS --delete"
+          rsync $FLAGS \
+            -e "ssh -i $HOME/.ssh/siteground -p $SSH_PORT -o BatchMode=yes" \
+            --exclude='.git*' --exclude='.github/' --exclude='.DS_Store' \
+            --exclude='node_modules/' --exclude='.env' --exclude='*.md' \
+            --exclude='.revenue-based-deploy-state.json' \
+            ./ "$SSH_USERNAME@$SSH_HOST:$REMOTE_DIR"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/siteground
