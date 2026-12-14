@@ -43,9 +43,9 @@ HOME_FAQ = [
 
 def home():
     body = f"""
-<section class="hero" style="padding:0"><div class="wrap">
+<section class="hero flush"><div class="wrap">
   <div>
-    <span class="kicker" style="color:#ff8a99">Built for American main street</span>
+    <span class="kicker accent-dark">Built for American main street</span>
     <h1>Your bank said no.<br><em>Your revenue says yes.</em></h1>
     <p class="lead">Working capital from $5,000 to $2,000,000 based on what your business actually deposits, not just your credit score or collateral. One application puts competing funders to work for you.</p>
     <div class="ctas">
@@ -61,12 +61,12 @@ def home():
   <div class="center"><span class="kicker">Two programs, one goal</span>
   <h2>The right funder for the size of your business</h2>
   <p class="sub">Most brokers send every file to the same place. We split by monthly revenue, because a $6,000-a-month food truck and a $90,000-a-month trucking fleet shouldn't fill out the same application.</p></div>
-  <div style="margin-top:34px">{paths_block()}</div>
+  <div class="mt34">{paths_block()}</div>
 </div></section>
 
 <section class="alt"><div class="wrap">
   <div class="center"><span class="kicker">How it works</span><h2>From application to funded in four steps</h2></div>
-  <div class="steps" style="margin-top:40px">
+  <div class="steps mt40">
     <div><h3>Pick your path</h3><p>Choose your monthly revenue range. It routes you to the platform that funds businesses your size.</p></div>
     <div><h3>Apply in minutes</h3><p>Basic business info plus 3 months of business bank statements. Bank Breezy starts with a soft pull.</p></div>
     <div><h3>Funders compete</h3><p>Your file goes to multiple funders instead of one. You compare offers on total payback, not just the advance amount.</p></div>
@@ -78,15 +78,15 @@ def home():
   <div class="center"><span class="kicker">Built for your industry's cash crunch</span>
   <h2>Every industry has its own cash flow trap</h2>
   <p class="sub">Slow-paying freight brokers. Insurance claims stuck in review. Winter with no lawns to mow. We wrote a playbook for each one, including when funding is the wrong move.</p></div>
-  <div style="margin-top:34px">{industry_grid(8)}</div>
-  <p class="center" style="margin-top:26px"><a class="btn btn-outline" href="/industries/">See all industries</a></p>
+  <div class="mt34">{industry_grid(8)}</div>
+  <p class="center mt26"><a class="btn btn-outline" href="/industries/">See all industries</a></p>
 </div></section>
 
 <section class="navy"><div class="wrap">
   <div class="grid g3">
-    <div><div class="stat" style="color:#ff8a99">60%</div><p>of small employer firms applied for financing in the past year, most often to cover operating expenses.</p><p class="src" style="color:#9fb3da">Source: <a style="color:#9fb3da" href="https://www.fedsmallbusiness.org/2026-report-on-employer-firms">Federal Reserve Small Business Credit Survey, 2026 Report on Employer Firms</a></p></div>
-    <div><div class="stat" style="color:#ff8a99">30–90</div><p>days is how long freight brokers and shippers commonly take to pay carriers. Fuel, insurance and payroll don't wait.</p><p class="src" style="color:#9fb3da">Source: <a style="color:#9fb3da" href="https://www.freightwaves.com/news/you-delivered-that-load-three-weeks-ago-here-is-why-you-still-do-not-have-the-money-and-what-to-do-about-it">FreightWaves</a></p></div>
-    <div><div class="stat" style="color:#ff8a99">63%</div><p>of construction subcontractors pay for materials before they're paid by their customer.</p><p class="src" style="color:#9fb3da">Source: <a style="color:#9fb3da" href="https://levelset.com/blog/2019-national-construction-payments-report">Levelset National Construction Payment Report</a></p></div>
+    <div><div class="stat accent-dark">60%</div><p>of small employer firms applied for financing in the past year, most often to cover operating expenses.</p><p class="src muted-dark">Source: <a class="muted-dark" href="https://www.fedsmallbusiness.org/2026-report-on-employer-firms">Federal Reserve Small Business Credit Survey, 2026 Report on Employer Firms</a></p></div>
+    <div><div class="stat accent-dark">30–90</div><p>days is how long freight brokers and shippers commonly take to pay carriers. Fuel, insurance and payroll don't wait.</p><p class="src muted-dark">Source: <a class="muted-dark" href="https://www.freightwaves.com/news/you-delivered-that-load-three-weeks-ago-here-is-why-you-still-do-not-have-the-money-and-what-to-do-about-it">FreightWaves</a></p></div>
+    <div><div class="stat accent-dark">63%</div><p>of construction subcontractors pay for materials before they're paid by their customer.</p><p class="src muted-dark">Source: <a class="muted-dark" href="https://levelset.com/blog/2019-national-construction-payments-report">Levelset National Construction Payment Report</a></p></div>
   </div>
 </div></section>
 
@@ -105,8 +105,8 @@ def home():
     <p>A $50,000 advance at 1.25 costs $12,500. The same $50,000 at 1.45 costs $22,500. Our <a href="/calculator/">calculator</a> shows the real cost and an estimated APR in seconds.</p>
   </div>
   <aside class="side">
-    <div class="card red"><h3>Meet or Beat $500</h3><p>Got a funded offer somewhere else? Our partners will meet or beat it. If they can't, they pay you $500.</p><a class="btn btn-red btn-sm" href="/meet-or-beat/">How the guarantee works</a></div>
-    <div class="card blue"><h3>Basic requirements</h3><ul><li>U.S. business with a business checking account</li><li>$3,000+ monthly deposits</li><li>3 months of bank statements</li><li>Owner credit from 550 for larger programs</li></ul></div>
+    <div class="card red"><h3>Meet or Beat $500</h3><p>Got a funded offer somewhere else? Our partners will meet or beat it. If they can't, they pay you a $500 Visa gift card (terms apply).</p><a class="btn btn-red btn-sm" href="/meet-or-beat/">How the guarantee works</a></div>
+    <div class="card blue"><h3>Basic requirements</h3><ul><li>U.S. business with a business checking account</li><li>$3,000+ monthly deposits</li><li>3 months of bank statements</li><li>4+ months in business</li><li>Owner credit from 550</li></ul></div>
   </aside>
 </div></section>
 
@@ -130,7 +130,7 @@ def apply():
 <section><div class="wrap layout">
   <div>
     {router("Which application is right for you?")}
-    <div style="margin-top:36px">{paths_block()}</div>
+    <div class="mt36">{paths_block()}</div>
   </div>
   <aside class="side">
     <div class="card blue"><h3>Have these ready</h3><ul>
@@ -237,9 +237,9 @@ def rbf():
   </article>
   <aside class="side">
     {router("Check your fit")}
-    <div class="card blue" style="margin-top:18px"><h3>Related</h3><ul>
+    <div class="card blue mt18"><h3>Related</h3><ul>
       <li><a href="/merchant-cash-advance/">Merchant cash advance</a></li>
-      <li><a href="/business-line-of-credit/">Business line of credit</a></li>
+      <li><a href="/business-funding/business-line-of-credit/">Business line of credit</a></li>
       <li><a href="/calculator/">Factor rate calculator</a></li>
       <li><a href="/compare/mca-vs-business-loan/">MCA vs. business loan</a></li>
     </ul></div>
@@ -311,7 +311,7 @@ def mca():
     <ul>
       <li>Covering a monthly loss that's ongoing, not temporary</li>
       <li>Long-term projects like a building purchase, where SBA or bank debt is far cheaper</li>
-      <li>When you'd qualify for a <a href="/business-line-of-credit/">line of credit</a> at a lower cost</li>
+      <li>When you'd qualify for a <a href="/business-funding/business-line-of-credit/">line of credit</a> at a lower cost</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
@@ -319,7 +319,7 @@ def mca():
   </article>
   <aside class="side">
     {router("Get MCA offers")}
-    <div class="card red" style="margin-top:18px"><h3>Already holding an offer?</h3><p>Our partners meet or beat funded offers, or pay you $500.</p><a href="/meet-or-beat/">See the guarantee →</a></div>
+    <div class="card red mt18"><h3>Already holding an offer?</h3><p>Our partners meet or beat funded offers, or pay you $500.</p><a href="/meet-or-beat/">See the guarantee →</a></div>
   </aside>
 </div></section>
 {cta_band()}"""
@@ -339,7 +339,7 @@ LOC_FAQ = [
 
 
 def loc():
-    crumbs = [("/", "Home"), ("/business-line-of-credit/", "Business Line of Credit")]
+    crumbs = [("/", "Home"), ("/business-funding/business-line-of-credit/", "Business Line of Credit")]
     body = page_hero("Business Line of Credit up to $150,000",
                      "Draw what you need, when you need it, and pay only for what you use. The best tool for recurring cash gaps.",
                      crumbs) + f"""
@@ -374,7 +374,7 @@ def loc():
   </aside>
 </div></section>
 {cta_band()}"""
-    render("/business-line-of-credit/", "Business Line of Credit up to $150K | Soft-Pull Application",
+    render("/business-funding/business-line-of-credit/", "Business Line of Credit up to $150K | Soft-Pull Application",
            "Revolving business line of credit up to $150,000. Draw what you need, pay only on what you use. Soft-pull application, fast decisions.",
            body, schema=[faq_schema(LOC_FAQ)], crumbs=crumbs, priority="0.8")
 
@@ -497,12 +497,12 @@ def meet_or_beat():
 <section><div class="wrap layout">
   <article class="prose">
     <h2>How the guarantee works</h2>
-    <p>Our funding partner states it plainly: if their funding platform can't meet or beat your best funding offer, they pay you <strong>$500</strong>.</p>
+    <p>Our funding partner states it plainly: if their funding platform can't meet or beat your best funding offer, they pay you <strong>$500</strong>, issued as a $500 Visa gift card.</p>
     <ol>
       <li><strong>Get your best offer elsewhere</strong> and accept it, so you have a funding contract.</li>
       <li><strong>Apply through our partner link</strong> and send a copy of that funding contract.</li>
       <li><strong>The partner validates it</strong> and tries to meet or beat the terms.</li>
-      <li><strong>If they can't,</strong> they pay you $500 once the contract is validated.</li>
+      <li><strong>If they can't,</strong> you get a $500 Visa gift card once the contract is validated.</li>
     </ol>
     <div class="callout"><strong>Fine print, in plain English:</strong> the program requires a copy of a funding contract from an alternative lender showing successful funding. Quotes, pre-approvals and verbal offers don't qualify. The guarantee is run by our funding partners under their current terms, which can change. Confirm the details when you apply.</div>
     <h2>Why this matters to you</h2>
@@ -513,11 +513,11 @@ def meet_or_beat():
     {faq_html(faqs)}
   </article>
   <aside class="side">
-    <div class="card red"><h3>Put them to the test</h3>{partner_link("bb", "Submit my offer →", "btn btn-red btn-sm")}<p style="margin-top:12px;font-size:14px">$15K+ a month? <a href="{DAC}" rel="sponsored noopener" target="_blank">Use the David Allen Capital application</a>.</p></div>
+    <div class="card red"><h3>Put them to the test</h3>{partner_link("bb", "Submit my offer →", "btn btn-red btn-sm")}<p class="mt12 small">$15K+ a month? <a href="{DAC}" rel="sponsored noopener" target="_blank">Use the David Allen Capital application</a>.</p></div>
   </aside>
 </div></section>
 {cta_band("Make them compete for your business")}"""
-    render("/meet-or-beat/", "Meet or Beat Your Best Funding Offer, or Get $500",
+    render("/meet-or-beat/", "Meet or Beat Your Best Funding Offer, or Get a $500 Visa",
            "Got a funded offer elsewhere? Our partners will meet or beat it, or pay you $500. Here's how the guarantee works and what qualifies.",
            body, schema=[faq_schema(faqs)], crumbs=crumbs, priority="0.8")
 
@@ -575,7 +575,7 @@ def calculator():
       <div><span>Payment</span><strong id="o-per">–</strong></div>
       <div><span>Payment as % of deposits</span><strong id="o-share">–</strong></div>
       <div><span>Estimated APR</span><strong class="big" id="o-apr">–</strong></div>
-      <p style="font-size:13px;color:#c9d7f5;margin:14px 0 0">Estimates only, not an offer. Assumes 21.67 business days or 4.33 weeks per month. Your funder's disclosure is the official source.</p>
+      <p class="calc-note">Estimates only, not an offer. Assumes 21.67 business days or 4.33 weeks per month. Your funder's disclosure is the official source.</p>
     </div>
   </div>
 </div></section>
@@ -697,6 +697,6 @@ def industries_hub():
 
 
 def build():
-    for fn in (home, apply, rbf, mca, loc, bad_credit, same_day, meet_or_beat, calculator,
+    for fn in (home, apply, rbf, mca, bad_credit, same_day, meet_or_beat, calculator,
                faq, about, disclosures, privacy, not_found, industries_hub):
         fn()

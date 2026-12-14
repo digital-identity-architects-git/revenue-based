@@ -3,6 +3,9 @@ ErrorDocument 404 /404.html
 
 DirectoryIndex index.html
 
+# Moved pages
+Redirect 301 /business-line-of-credit/ /business-funding/business-line-of-credit/
+
 # Keep build scripts and docs private if they are ever uploaded
 RedirectMatch 404 ^/_build/
 RedirectMatch 404 \.md$

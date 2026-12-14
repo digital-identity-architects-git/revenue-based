@@ -20,7 +20,7 @@ def compare_hub():
 <section><div class="wrap"><div class="grid g3">
 <a class="card" href="/compare/mca-vs-business-loan/"><h3>MCA vs. business loan</h3><p>Speed and approval odds against cost. When each one wins.</p><span class="more">Read →</span></a>
 <a class="card" href="/compare/revenue-based-financing-vs-sba-loan/"><h3>Revenue-based financing vs. SBA loan</h3><p>The cheapest money in small business against the fastest. How to use both.</p><span class="more">Read →</span></a>
-<a class="card" href="/business-line-of-credit/"><h3>Line of credit vs. lump sum</h3><p>Why recurring gaps need revolving money.</p><span class="more">Read →</span></a>
+<a class="card" href="/business-funding/business-line-of-credit/"><h3>Line of credit vs. lump sum</h3><p>Why recurring gaps need revolving money.</p><span class="more">Read →</span></a>
 </div></div></section>""" + cta_band()
     render("/compare/", "Compare Business Funding: MCA vs. Loan vs. SBA vs. Line of Credit",
            "Honest side-by-side comparisons of merchant cash advances, revenue-based financing, SBA loans, bank loans and lines of credit.",

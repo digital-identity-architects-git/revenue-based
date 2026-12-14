@@ -377,7 +377,7 @@ def page(d):
     <div class="grid g2">{pains}</div>
     {stats}
     <h2>A real-world example</h2>
-    <div class="callout">{d['scenario']}<p class="src" style="margin:0">Illustrative example, not an offer. Run your own numbers in the <a href="/calculator/">calculator</a>.</p></div>
+    <div class="callout">{d['scenario']}<p class="src m0">Illustrative example, not an offer. Run your own numbers in the <a href="/calculator/">calculator</a>.</p></div>
     <h2>Match the funding to the problem</h2>
     <div class="table-wrap"><table><tr><th>If you need…</th><th>Best tool</th></tr>{fits}</table></div>
     <h2>When funding is the wrong move</h2>
@@ -391,7 +391,7 @@ def page(d):
   </article>
   <aside class="side">
     {router(d['name'] + " funding: find your path")}
-    <div class="card blue" style="margin-top:18px"><h3>Other industries</h3><ul>{related}<li><a href="/industries/">All industries</a></li></ul></div>
+    <div class="card blue mt18"><h3>Other industries</h3><ul>{related}<li><a href="/industries/">All industries</a></li></ul></div>
   </aside>
 </div></section>
 {cta_band(f"Fund your {d['name'].lower()} business the smart way")}"""

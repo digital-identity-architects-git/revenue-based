@@ -94,7 +94,7 @@ def paths_block():
     {partner_link("dac", "Apply with David Allen Capital →", "btn")}
   </div>
 </div>
-<p class="src center" style="margin-top:14px">Program details are set by each funding partner and can change. Confirm current terms on your application.</p>"""
+<p class="src center mt14">Program details are set by each funding partner and can change. Confirm current terms on your application.</p>"""
 
 
 def cta_band(h="Ready to see what your revenue qualifies for?",
@@ -142,7 +142,7 @@ def page_hero(h1, lead, crumbs=None, extra=""):
     if crumbs:
         parts = [f'<a href="{u}">{esc(n)}</a>' for u, n in crumbs[:-1]] + [esc(crumbs[-1][1])]
         bc = f'<div class="crumbs">{" › ".join(parts)}</div>'
-    return f"""<section class="hero page-hero" style="padding:0"><div class="wrap">
+    return f"""<section class="hero page-hero flush"><div class="wrap">
 <div>{bc}<h1>{h1}</h1><p class="lead">{lead}</p>{extra}</div></div></section>"""
 
 
@@ -181,13 +181,13 @@ def render(path, title, desc, body, schema=None, crumbs=None, priority="0.7", no
 <a class="skip" href="#main">Skip to content</a>
 <div class="stripe"></div>
 <div class="topbar"><div class="wrap">
-  <span><strong>Meet or Beat:</strong> our funding partners meet or beat your best funded offer, or they pay you $500.</span>
+  <span><strong>Meet or Beat:</strong> our funding partners meet or beat your best funded offer, or you get a $500 Visa gift card. Terms apply.</span>
   <a href="/meet-or-beat/">See how it works →</a>
 </div></div>
 <header class="site"><div class="wrap">
   <a class="logo" href="/">{LOGO}<span>Revenue<em>Based</em>Funding</span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav class="main" id="nav" aria-label="Main"><ul>{nav}<li><a class="btn btn-red btn-sm" href="/apply/" style="color:#fff">Apply Free</a></li></ul></nav>
+  <nav class="main" id="nav" aria-label="Main"><ul>{nav}<li><a class="btn btn-red btn-sm on-dark" href="/apply/">Apply Free</a></li></ul></nav>
 </div></header>
 <main id="main">
 {body}
@@ -195,14 +195,16 @@ def render(path, title, desc, body, schema=None, crumbs=None, priority="0.7", no
 <footer class="site"><div class="wrap">
   <div class="cols">
     <div>
-      <a class="logo" href="/" style="color:#fff">{LOGO}<span>Revenue<em>Based</em>Funding</span></a>
+      <a class="logo on-dark" href="/">{LOGO}<span>Revenue<em>Based</em>Funding</span></a>
       <p>Fast, revenue-based capital for American small businesses. One application, competing funders, straight answers.</p>
       <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
     <div><h4>Funding</h4><ul>
       <li><a href="/revenue-based-financing/">Revenue-Based Financing</a></li>
       <li><a href="/merchant-cash-advance/">Merchant Cash Advance</a></li>
-      <li><a href="/business-line-of-credit/">Business Line of Credit</a></li>
+      <li><a href="/business-funding/small-business-loans/">Small Business Loans</a></li>
+      <li><a href="/business-funding/business-loans/">Business Loans</a></li>
+      <li><a href="/business-funding/business-line-of-credit/">Business Line of Credit</a></li>
       <li><a href="/bad-credit-business-funding/">Bad Credit Funding</a></li>
       <li><a href="/same-day-business-funding/">Same-Day Funding</a></li>
       <li><a href="/calculator/">Cost Calculator</a></li>
@@ -261,9 +263,11 @@ def main():
     import content_industries
     import content_guides
     import content_llms
+    import content_pillars
     content_core.build()
     content_industries.build()
     content_guides.build()
+    content_pillars.build()
     write_meta_files()
     content_llms.build(PAGES)
     print(f"Built {len(PAGES)} indexable pages.")
